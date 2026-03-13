@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>For Gautam</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#F6E27A;
+color:#000;
+overflow:hidden;
+}
+
+/* page layout */
+
+.page{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+/* heading */
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+/* button */
+
+button{
+background:black;
+color:#F6E27A;
+border:none;
+padding:14px 28px;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* letter card */
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:650px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+line-height:1.7;
+font-size:18px;
+}
+
+/* final heart */
+
+#final{
+display:none;
+font-size:140px;
+animation:pulse 2s infinite;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<!-- PAGE 1 -->
+
+<div class="page" id="start">
+
+<h1>I made something for you</h1>
+
+<p>Made with love</p>
+
+<button onclick="openLetter()">Open</button>
+
+</div>
+
+
+
+<!-- PAGE 2 -->
+
+<div class="page" id="letterPage" style="display:none">
+
+<div class="card">
+
+<p id="letter"></p>
+
+<br>
+
+<button onclick="nextPage()">Continue</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 3 -->
+
+<div class="page" id="final">
+
+&lt;3
+
+</div>
+
+
+
+<script>
+
+/* LETTER TEXT */
+
+let message = `Hi Gautam,
+
+This is the first letter i am writing for you and that is happening through a big technological breakthrough for me (i.e, i made a website) and u expect more coming your way.
+
+I know we didnt have a smooth start and we have had our own difficult times and i wanted to let you know that i am super proud of us for making it through.
+
+And for me, you are and always will be one of my greatest achievement and forever i will be super proud of the boy you are , of the man you are and the very good boyfriend you are.
+
+I hope you understand the how much i love you and i hoe much i mean it when i say i truly want to spend every passing second with you, doing stuffs, learning together and on top of that i wanna give you all the love like you have never recieved before.
+
+Thank you for coming into my life when i least expected it and thank you for giving me a life i thought i never would get.
+
+Ummmmmma and Love,
+Archana`;
+
+let i = 0;
+
+
+/* OPEN LETTER */
+
+function openLetter(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("letterPage").style.display="flex";
+
+/* play music */
+
+document.getElementById("music").play();
+
+/* start typing */
+
+typeWriter();
+
+}
+
+
+/* TYPEWRITER EFFECT */
+
+function typeWriter(){
+
+if(i < message.length){
+
+document.getElementById("letter").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+
+/* NEXT PAGE */
+
+function nextPage(){
+
+document.getElementById("letterPage").style.display="none";
+
+document.getElementById("final").style.display="flex";
+
+}
+
+
+/* FLOATING HEARTS */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},700);
+
+
+</script>
+
+
+</body>
+</html>
